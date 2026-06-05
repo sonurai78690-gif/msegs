@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraCV // Premium AI-Powered Resume Builder</title>
+  <meta name="description" content="A state-of-the-art interactive resume builder powered by Gemini AI. Create professional, clean resumes optimized for ATS with custom templates and design options.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons for Modern UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme"> <!-- Default to sleek dark theme -->
+
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <span class="material-symbols-outlined brand-icon">auto_awesome</span>
+        </div>
+        <div class="brand-text">
+          <h1>AuraCV</h1>
+          <span class="brand-tagline">AI Resume Architect</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav" id="sidebar-tabs">
+        <button class="nav-item active" data-tab="tab-profile" id="nav-btn-profile">
+          <span class="material-symbols-outlined">person</span>
+          <span>Personal Info</span>
+        </button>
+        <button class="nav-item" data-tab="tab-experience" id="nav-btn-experience">
+          <span class="material-symbols-outlined">work</span>
+          <span>Experience</span>
+        </button>
+        <button class="nav-item" data-tab="tab-education" id="nav-btn-education">
+          <span class="material-symbols-outlined">school</span>
+          <span>Education</span>
+        </button>
+        <button class="nav-item" data-tab="tab-projects" id="nav-btn-projects">
+          <span class="material-symbols-outlined">developer_mode</span>
+          <span>Projects</span>
+        </button>
+        <button class="nav-item" data-tab="tab-skills" id="nav-btn-skills">
+          <span class="material-symbols-outlined">psychology</span>
+          <span>Skills</span>
+        </button>
+        <button class="nav-item" data-tab="tab-extras" id="nav-btn-extras">
+          <span class="material-symbols-outlined">card_membership</span>
+          <span>Certifications & Info</span>
+        </button>
+        <button class="nav-item ai-hub-nav" data-tab="tab-ai-hub" id="nav-btn-ai-hub">
+          <span class="material-symbols-outlined">bolt</span>
+          <span>Gemini AI Assistant</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button id="api-settings-btn" class="api-btn" aria-label="Open AI Settings">
+          <span class="material-symbols-outlined">api</span>
+          <span>Gemini AI Config</span>
+          <span id="api-status-badge" class="api-badge-disconnected"></span>
+        </button>
+        <div class="sidebar-credits">
+          <p>Powered by Google Gemini 2.5</p>
+          <span class="version-tag">v1.1.0</span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="header-welcome">
+          <h2>Resume Builder Workspace</h2>
+          <p class="header-subtitle">Craft your professional identity with Gemini</p>
+        </div>
+        
+        <div class="header-actions">
+          <!-- Quick Career Level Selector -->
+          <div class="level-selector-wrapper">
+            <label for="career-level-select">Career Level:</label>
+            <select id="career-level-select" class="compact-select">
+              <option value="student">Student / Beginner</option>
+              <option value="professional" selected>Mid-Level Professional</option>
+              <option value="expert">Senior Expert / Executive</option>
+            </select>
+          </div>
+          
+          <!-- Theme Toggle Button -->
+          <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark/light mode">
+            <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+          </button>
+          
+          <!-- Reset Form Data -->
+          <button id="reset-data-btn" class="icon-btn danger-btn-hover" aria-label="Reset all inputs" title="Reset All Data">
+            <span class="material-symbols-outlined">restart_alt</span>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Editor & Preview Split Workspace -->
+      <div class="workspace-grid">
+        
+        <!-- ================= LEFT COLUMN: EDITOR PANES ================= -->
+        <section class="editor-panel">
+          
+          <!-- Tab 1: Personal Profile -->
+          <div id="tab-profile" class="editor-pane active">
+            <div class="pane-title-row">
+              <h3>Personal Profile Details</h3>
+              <p>Enter your contact details and a professional headline.</p>
+            </div>
+            
+            <div class="form-grid">
+              <div class="input-group col-span-2">
+                <label for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" placeholder="John Doe" value="Alexander Wright">
+              </div>
+              
+              <div class="input-group col-span-2">
+                <label for="profile-title">Professional Title</label>
+                <input type="text" id="profile-title" placeholder="Software Engineer / Marketing Manager" value="Lead Full Stack Engineer">
+              </div>
+
+              <div class="input-group">
+                <label for="profile-email">Email Address</label>
+                <input type="email" id="profile-email" placeholder="john.doe@example.com" value="alexander.wright@techmail.com">
+              </div>
+
+              <div class="input-group">
+                <label for="profile-phone">Phone Number</label>
+                <input type="tel" id="profile-phone" placeholder="+1 (555) 019-2834" value="+1 (415) 555-0198">
+              </div>
+
+              <div class="input-group">
+                <label for="profile-location">Location</label>
+                <input type="text" id="profile-location" placeholder="San Francisco, CA" value="San Francisco, CA">
+              </div>
+
+              <div class="input-group">
+                <label for="profile-website">Portfolio Website</label>
+                <input type="url" id="profile-website" placeholder="https://johndoe.dev" value="https://alexwright.dev">
+              </div>
+
+              <div class="input-group">
+                <label for="profile-linkedin">LinkedIn Profile (Username)</label>
+                <input type="text" id="profile-linkedin" placeholder="linkedin.com/in/johndoe" value="linkedin.com/in/alexanderwright">
+              </div>
+
+              <div class="input-group">
+                <label for="profile-github">GitHub Profile (Username)</label>
+                <input type="text" id="profile-github" placeholder="github.com/johndoe" value="github.com/alexwright-tech">
+              </div>
+              
+              <div class="input-group col-span-2">
+                <div class="label-row">
+                  <label for="profile-summary">Professional Summary</label>
+                  <button type="button" id="ai-generate-summary-btn" class="ai-action-btn">
+                    <span class="material-symbols-outlined">bolt</span>
+                    <span>Generate with Gemini</span>
+                  </button>
+                </div>
+                <textarea id="profile-summary" placeholder="Write a short, engaging description of your expertise, achievements, and career goals...">Dynamic and solution-driven Senior Software Engineer with over 8 years of experience building scalable web applications and microservice architectures. Proven track record in leading engineering teams, optimizing database queries, and executing cloud-native migration plans. Passionate about leveraging cutting-edge web technologies to solve complex architectural challenges and deliver high-performance user experiences.</textarea>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Tab 2: Work Experience -->
+          <div id="tab-experience" class="editor-pane">
+            <div class="pane-title-row-flex">
+              <div>
+                <h3>Professional Experience</h3>
+                <p>Add chronological work history details. Start with your most recent role.</p>
+              </div>
+              <button type="button" id="add-experience-btn" class="secondary-btn">
+                <span class="material-symbols-outlined">add</span>
+                <span>Add Position</span>
+              </button>
+            </div>
+            
+            <!-- Dynamic Experience List -->
+            <div id="experience-list" class="dynamic-entries-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+          
+          <!-- Tab 3: Education -->
+          <div id="tab-education" class="editor-pane">
+            <div class="pane-title-row-flex">
+              <div>
+                <h3>Education</h3>
+                <p>Detail your degrees, academic achievements, and schools.</p>
+              </div>
+              <button type="button" id="add-education-btn" class="secondary-btn">
+                <span class="material-symbols-outlined">add</span>
+                <span>Add Education</span>
+              </button>
+            </div>
+            
+            <!-- Dynamic Education List -->
+            <div id="education-list" class="dynamic-entries-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+          
+          <!-- Tab 4: Projects -->
+          <div id="tab-projects" class="editor-pane">
+            <div class="pane-title-row-flex">
+              <div>
+                <h3>Key Projects</h3>
+                <p>Highlight personal, open-source, or academic projects with tech stacks.</p>
+              </div>
+              <button type="button" id="add-project-btn" class="secondary-btn">
+                <span class="material-symbols-outlined">add</span>
+                <span>Add Project</span>
+              </button>
+            </div>
+            
+            <!-- Dynamic Projects List -->
+            <div id="projects-list" class="dynamic-entries-list">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+          
+          <!-- Tab 5: Skills -->
+          <div id="tab-skills" class="editor-pane">
+            <div class="pane-title-row">
+              <h3>Skills & Competencies</h3>
+              <p>Add your technical, professional, or soft skills and select a proficiency rating.</p>
+            </div>
+            
+            <!-- AI Skill Suggestions Widget -->
+            <div class="ai-widget-box">
+              <div class="ai-widget-header">
+                <span class="material-symbols-outlined ai-widget-icon">psychology</span>
+                <div>
+                  <h4>Gemini Skill Suggester</h4>
+                  <p>Input your job title/role below to extract trending industry skill keywords.</p>
+                </div>
+              </div>
+              <div class="ai-widget-body">
+                <div class="suggestion-input-row">
+                  <input type="text" id="skills-target-title" placeholder="e.g. Front-End Engineer, Data Scientist" value="Lead Full Stack Engineer">
+                  <button type="button" id="ai-suggest-skills-btn" class="primary-btn glow-btn compact-btn">
+                    <span>Suggest Skills</span>
+                  </button>
+                </div>
+                <div id="ai-skills-suggestions-chips" class="skills-chips-wrapper">
+                  <!-- Suggested skill chips show here -->
+                  <span class="chip-placeholder">No suggestions loaded. Click Suggest Skills!</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pane-title-row-flex" style="margin-top: 1.5rem;">
+              <h4>My Skills List</h4>
+              <button type="button" id="add-skill-btn" class="secondary-btn compact-btn">
+                <span class="material-symbols-outlined">add</span>
+                <span>Add Custom Skill</span>
+              </button>
+            </div>
+            
+            <!-- Dynamic Skills Grid -->
+            <div id="skills-list" class="dynamic-skills-grid">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+          
+          <!-- Tab 6: Certifications & Extras -->
+          <div id="tab-extras" class="editor-pane">
+            <div class="pane-title-row">
+              <h3>Additional Information</h3>
+              <p>Add certifications, licenses, honors, and spoken languages.</p>
+            </div>
+            
+            <div class="form-grid">
+              <!-- Certifications -->
+              <div class="input-group col-span-2">
+                <div class="label-row-flex">
+                  <label for="extras-certs">Certifications & Licenses</label>
+                  <span class="input-hint">Separate items with newlines</span>
+                </div>
+                <textarea id="extras-certs" rows="4" placeholder="AWS Certified Solutions Architect&#10;Google Professional Cloud Architect&#10;Certified ScrumMaster (CSM)">AWS Certified Solutions Architect Professional&#10;Certified Kubernetes Administrator (CKA)</textarea>
+              </div>
+              
+              <!-- Languages -->
+              <div class="input-group col-span-2">
+                <div class="label-row-flex">
+                  <label for="extras-languages">Languages Spoken</label>
+                  <span class="input-hint">e.g. English (Native), Spanish (Fluent)</span>
+                </div>
+                <input type="text" id="extras-languages" placeholder="English (Native), German (Conversational)" value="English (Native), Spanish (Conversational)">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Tab 7: AI Assistant Hub -->
+          <div id="tab-ai-hub" class="editor-pane">
+            <div class="pane-title-row">
+              <h3>Gemini AI Resume Architect</h3>
+              <p>Get tailor-made advice, template suggestions, and review feedback based on your profile details.</p>
+            </div>
+            
+            <div class="ai-hub-grid">
+              <div class="ai-hub-card">
+                <div class="hub-header">
+                  <span class="material-symbols-outlined hub-icon">assignment_ind</span>
+                  <h4>AI Resume Template Consultation</h4>
+                </div>
+                <p>Gemini will analyze your career level, work history, and target profile to suggest the optimal visual layout (Minimalist, Tech, or Executive) and resume hierarchy strategy.</p>
+                <button type="button" id="ai-template-advice-btn" class="primary-btn glow-btn">
+                  <span class="material-symbols-outlined">reviews</span>
+                  <span>Analyze Profile & Advise Template</span>
+                </button>
+              </div>
+
+              <div class="ai-hub-card">
+                <div class="hub-header">
+                  <span class="material-symbols-outlined hub-icon">rate_review</span>
+                  <h4>AI Resume Checklist & Advice</h4>
+                </div>
+                <p>Generate specific actionable improvements for your formatting, action verbs, and skill coverage before you export.</p>
+                <button type="button" id="ai-improve-general-btn" class="primary-btn glow-btn">
+                  <span class="material-symbols-outlined">psychology</span>
+                  <span>Get Formatting & ATS Advice</span>
+                </button>
+              </div>
+              
+              <!-- Live AI Assistant Output -->
+              <div class="ai-consultation-output col-span-2 hidden" id="ai-hub-response-box">
+                <div class="response-header">
+                  <div class="engine-dot-wrapper">
+                    <span class="indicator-dot active-glow"></span>
+                    <span class="engine-text">Gemini AI Analysis</span>
+                  </div>
+                  <button type="button" class="close-response-btn" id="close-ai-response-btn" aria-label="Dismiss AI Analysis">
+                    <span class="material-symbols-outlined">close</span>
+                  </button>
+                </div>
+                <div class="response-content" id="ai-hub-response-text">
+                  <!-- Dynamic response formatted via markdown-like styling in JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </section>
+        
+        <!-- ================= RIGHT COLUMN: LIVE RESUME PREVIEW ================= -->
+        <section class="preview-panel">
+          
+          <!-- Resume Customizer Bar -->
+          <div class="customizer-toolbar">
+            
+            <!-- Template Toggle Switches -->
+            <div class="toolbar-group">
+              <label class="group-label">Template Layout</label>
+              <div class="segmented-control" id="template-selector">
+                <button class="segment-btn active" data-template="minimalist">Minimalist</button>
+                <button class="segment-btn" data-template="tech">Tech Modern</button>
+                <button class="segment-btn" data-template="executive">Executive</button>
+              </div>
+            </div>
+            
+            <!-- Accent Color Selection -->
+            <div class="toolbar-group">
+              <label class="group-label">Accent Tone</label>
+              <div class="color-palette-selector" id="color-palette-selector">
+                <button class="color-btn active" style="background-color: #1e293b;" data-color="charcoal" title="Slate Charcoal"></button>
+                <button class="color-btn" style="background-color: #2563eb;" data-color="blue" title="Cobalt Blue"></button>
+                <button class="color-btn" style="background-color: #059669;" data-color="emerald" title="Emerald Green"></button>
+                <button class="color-btn" style="background-color: #dc2626;" data-color="crimson" title="Crimson Red"></button>
+                <button class="color-btn" style="background-color: #7c3aed;" data-color="violet" title="Warm Violet"></button>
+              </div>
+            </div>
+            
+            <!-- Export Trigger -->
+            <button id="export-pdf-btn" class="primary-btn glow-btn font-medium" aria-label="Export resume to PDF">
+              <span class="material-symbols-outlined">download</span>
+              <span>Export to PDF</span>
+            </button>
+          </div>
+          
+          <!-- Interactive Document Preview Canvas -->
+          <div class="resume-scroll-container">
+            <div id="resume-document" class="resume-document minimalist-layout palette-charcoal">
+              <!-- Live Content Injected Dynamically by app.js -->
+            </div>
+          </div>
+          
+        </section>
+        
+      </div>
+    </main>
+  </div>
+  
+  <!-- ================= MODAL: GEMINI API CONFIGURATION ================= -->
+  <div id="api-modal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="material-symbols-outlined modal-title-icon">settings</span>
+          <h2>Gemini API Configuration</h2>
+        </div>
+        <button id="modal-close-btn" class="icon-btn" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <p class="settings-intro">
+          This resume builder is equipped with client-side AI modules. Save your <strong>Google Gemini API Key</strong> locally in your browser storage to query real-time advice.
+        </p>
+        
+        <div class="form-group">
+          <label for="settings-provider">Connection Mode</label>
+          <select id="settings-provider">
+            <option value="offline" selected>Smart Mock Mode (Offline Simulator - Built-in)</option>
+            <option value="gemini">Live Gemini AI API (Client-side Direct)</option>
+          </select>
+        </div>
+        
+        <div class="form-group hidden" id="api-key-wrapper">
+          <div class="label-row-flex">
+            <label for="settings-api-key">Gemini API Key</label>
+            <span class="security-badge">
+              <span class="material-symbols-outlined">lock</span>
+              <span>Saved locally in browser</span>
+            </span>
+          </div>
+          <input type="password" id="settings-api-key" placeholder="Paste your AI Studio API Key (AIzaSy...) here">
+          <p class="input-help-text">
+            Don't have a key? Get a free API Key from the <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio developer panel</a>.
+          </p>
+        </div>
+        
+        <div class="form-group hidden" id="api-model-wrapper">
+          <label for="settings-model">Gemini Model</label>
+          <select id="settings-model">
+            <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Fast, Recommended)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Highly Detailed Analysis)</option>
+          </select>
+        </div>
+        
+        <div class="api-feedback-card hidden" id="api-test-feedback">
+          <span class="material-symbols-outlined animate-spin" id="api-feedback-icon">sync</span>
+          <span id="api-feedback-text">Testing API Connection...</span>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button id="settings-cancel-btn" class="text-btn">Cancel</button>
+        <button id="settings-save-btn" class="primary-btn glow-btn">Save Configurations</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Global Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+  
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
